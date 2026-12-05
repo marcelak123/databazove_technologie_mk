@@ -1,0 +1,128 @@
+version: 2
+models:
+- name: dim_customer
+  columns:
+  - name: customer_id
+    tests:
+    - unique
+    - not_null
+- name: dim_product
+  columns:
+  - name: product_id
+    tests:
+    - unique
+    - not_null
+- name: dim_employee
+  columns:
+  - name: employee_id
+    tests:
+    - unique
+    - not_null
+- name: dim_shipper
+  columns:
+  - name: shipper_id
+    tests:
+    - unique
+    - not_null
+- name: dim_date
+  columns:
+  - name: date_id
+    tests:
+    - unique
+    - not_null
+- name: fact_order
+  columns:
+  - name: order_detail_id
+    tests:
+    - unique
+    - not_null
+  - name: date_id
+    tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''dim_date'') }}'
+        field: date_id
+  - name: customer_id
+    tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''dim_customer'') }}'
+        field: customer_id
+  - name: product_id
+    tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''dim_product'') }}'
+        field: product_id
+  - name: employee_id
+    tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''dim_employee'') }}'
+        field: employee_id
+  - name: shipper_id
+    tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''dim_shipper'') }}'
+        field: shipper_id
+- name: sdim_category
+  columns:
+  - name: category_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_day
+  columns:
+  - name: day_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_month
+  columns:
+  - name: month_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_quarter
+  columns:
+  - name: quarter_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_customer_address
+  columns:
+  - name: address_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_customer_city
+  columns:
+  - name: city_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_customer_country
+  columns:
+  - name: country_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_supplier_address
+  columns:
+  - name: address_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_supplier_city
+  columns:
+  - name: city_id
+    tests:
+    - unique
+    - not_null
+- name: sdim_supplier_country
+  columns:
+  - name: country_id
+    tests:
+    - unique
+    - not_null

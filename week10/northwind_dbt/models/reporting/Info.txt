@@ -1,0 +1,7 @@
+Stále mi nejdú tie grafy, ale môžem interpretovať na čo by boli dobré.
+
+orders_by_country: dalo by sa zistit ktoré krajiny čoho najviac kupujú a podľa toho by sa dalo expandovať biznis kde sa najviac nakupuje 
+
+product_revenou: tu by sa dalo zistiť ktoré produkty sú najvýhodnejšie a kúpiť ich do zásoby viacej, a na druhej strane ktoré majú najmenšiu tržbu a dali by sa odrstrániť 
+
+revenue_by_month: tu by sa ukázalo v ktorých mesiacoch je najvýhodnejšie dopĺnať sklad a kupovať nadbytok alebo menej produktov

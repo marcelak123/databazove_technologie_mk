@@ -1,0 +1,28 @@
+\set ON_ERROR_STOP on
+BEGIN;
+CREATE SCHEMA IF NOT EXISTS bronze;
+CREATE TABLE IF NOT EXISTS bronze.categories (categoryid TEXT, categoryname TEXT, description TEXT);
+TRUNCATE TABLE bronze.categories;
+\COPY bronze.categories FROM 'data/categories.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.customers (customerid TEXT, customername TEXT, contactname TEXT, address TEXT, city TEXT, postalcode TEXT, country TEXT);
+TRUNCATE TABLE bronze.customers;
+\COPY bronze.customers FROM 'data/customers.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.employees (employeeid TEXT, lastname TEXT, firstname TEXT, birthdate TEXT, photo TEXT, notes TEXT);
+TRUNCATE TABLE bronze.employees;
+\COPY bronze.employees FROM 'data/employees.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.orderdetails (orderdetailid TEXT, orderid TEXT, productid TEXT, quantity TEXT);
+TRUNCATE TABLE bronze.orderdetails;
+\COPY bronze.orderdetails FROM 'data/orderdetails.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.orders (orderid TEXT, customerid TEXT, employeeid TEXT, orderdate TEXT, shipperid TEXT);
+TRUNCATE TABLE bronze.orders;
+\COPY bronze.orders FROM 'data/orders.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.products (productid TEXT, productname TEXT, supplierid TEXT, categoryid TEXT, unit TEXT, price TEXT);
+TRUNCATE TABLE bronze.products;
+\COPY bronze.products FROM 'data/products.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.shippers (shipperid TEXT, shippername TEXT, phone TEXT);
+TRUNCATE TABLE bronze.shippers;
+\COPY bronze.shippers FROM 'data/shippers.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+CREATE TABLE IF NOT EXISTS bronze.suppliers (supplierid TEXT, suppliername TEXT, contactname TEXT, address TEXT, city TEXT, postalcode TEXT, country TEXT, phone TEXT);
+TRUNCATE TABLE bronze.suppliers;
+\COPY bronze.suppliers FROM 'data/suppliers.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8');
+COMMIT;
