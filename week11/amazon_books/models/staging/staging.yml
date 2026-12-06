@@ -1,0 +1,100 @@
+version: 2
+models:
+- name: stg_users
+  columns:
+  - name: user_id
+    data_tests:
+    - unique
+    - not_null
+  - name: age
+    data_tests:
+    - not_null
+  - name: gender
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - Male
+          - Female
+          quote: true
+  - name: occupation_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_occupations')
+          field: occupation_id
+  - name: education_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_education_levels')
+          field: education_id
+
+- name: stg_books
+  columns:
+  - name: isbn
+    data_tests:
+    - unique
+    - not_null
+  - name: title
+    data_tests:
+    - not_null
+
+- name: stg_occupations
+  columns:
+  - name: occupation_id
+    data_tests:
+    - unique
+    - not_null
+  - name: occupation_name
+    data_tests:
+    - not_null
+
+- name: stg_education_levels
+  columns:
+  - name: education_id
+    data_tests:
+    - unique
+    - not_null
+  - name: education_name
+    data_tests:
+    - not_null
+    
+- name: stg_ratings
+  columns:
+  - name: rating_id
+    data_tests:
+    - unique
+    - not_null
+  - name: user_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_users')
+          field: user_id
+  - name: isbn
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_books')
+          field: isbn
+  - name: rated_at
+    data_tests:
+    - not_null
+  - name: rating
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          quote: false

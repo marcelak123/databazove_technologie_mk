@@ -1,0 +1,23 @@
+version: 2
+snapshots:
+  - name: snap_users
+    relation: ref('stg_users')
+    config:
+      schema: history
+      unique_key: user_id
+      strategy: check
+      check_cols:
+        - age
+        - occupation_id
+        - education_id
+    columns:
+      - name: dbt_scd_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
+      - name: dbt_valid_from
+        data_tests: [not_null]

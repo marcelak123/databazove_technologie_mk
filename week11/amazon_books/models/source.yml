@@ -1,0 +1,10 @@
+version: 2
+sources:
+- name: bronze
+  schema: bronze
+  tables:
+  - name: books
+  - name: education_levels
+  - name: occupations
+  - name: ratings
+  - name: users
